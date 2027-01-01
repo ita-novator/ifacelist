@@ -45,6 +45,17 @@ func TestFilterUpDropsDownInterfaces(t *testing.T) {
 	}
 }
 
+func TestFilterUpKeepsOrder(t *testing.T) {
+	list := []Interface{
+		{Name: "eth0", Index: 2, Up: true},
+		{Name: "lo", Index: 1, Up: true},
+	}
+	got := FilterUp(list)
+	if len(got) != 2 || got[0].Name != "eth0" || got[1].Name != "lo" {
+		t.Fatalf("filter reordered input: %v", got)
+	}
+}
+
 func TestSortUsesIndexThenName(t *testing.T) {
 	list := []Interface{
 		{Name: "eth1", Index: 3},
